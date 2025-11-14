@@ -1,0 +1,36 @@
+
+{% extends "base.html" %}
+{% block title %}Menú{% endblock %}
+{% block content %}
+  <h2>Productos</h2>
+  <form method="POST" action="{{ url_for('orden_agregar') }}">
+    <label>Producto:</label>
+    <select name="id_producto">
+      {% for p in productos %}
+        <option value="{{ p.id_producto }}">{{ p.nombre }} - ${{ p.precio }}</option>
+      {% endfor %}
+    </select>
+    <label>Cantidad:</label>
+    <input type="number" name="cantidad" value="1" min="1">
+    <button type="submit">Agregar</button>
+  </form>
+
+  <h3>Orden actual</h3>
+  {% if orden.lineas %}
+    <table border="1" cellpadding="4">
+      <tr><th>Producto</th><th>Cant</th><th>Precio</th><th>Subtotal</th></tr>
+      {% for item in orden.lineas %}
+        <tr>
+          <td>{{ item.nombre }}</td>
+          <td>{{ item.cantidad }}</td>
+          <td>{{ item.precio }}</td>
+          <td>{{ item.subtotal }}</td>
+        </tr>
+      {% endfor %}
+    </table>
+    <p>Total: ${{ orden.total }}</p>
+    <a href="{{ url_for('orden_resumen') }}">Continuar a pago</a>
+  {% else %}
+    <p>No hay productos en la orden.</p>
+  {% endif %}
+{% endblock %}

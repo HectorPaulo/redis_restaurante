@@ -1,0 +1,18 @@
+
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <title>{% block title %}Restaurante{% endblock %}</title>
+</head>
+<body>
+  <header>
+    <h1>Restaurante</h1>
+    {% if usuario %}
+      <p>Usuario: {{ usuario.nombre }} ({{ usuario.rol }})</p>
+    {% endif %}
+    <hr>
+  </header>
+  {% block content %}{% endblock %}
+</body>
+</html>

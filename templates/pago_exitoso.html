@@ -1,0 +1,15 @@
+
+{% extends "base.html" %}
+{% block title %}Pago exitoso{% endblock %}
+{% block content %}
+  <h2>Pago realizado</h2>
+  <p>Total: ${{ total }}</p>
+  <p>Efectivo recibido: ${{ efectivo_recibido }}</p>
+  <p>Cambio: ${{ cambio }}</p>
+  <p>
+    <a href="{{ url_for('ticket_pdf', id_orden=id_orden) }}" target="_blank">
+      Imprimir ticket en PDF
+    </a>
+  </p>
+  <a href="{{ url_for('menu') }}">Nueva orden</a>
+{% endblock %}
